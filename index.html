@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Block52 · On-chain Texas Hold'em poker protocol</title>
-    <meta name="description" content="Block52 is an open-source poker protocol on its own Cosmos SDK chain, written in Go. Play Texas Hold'em in USDC and replay every hand on chain." />
-    <meta name="theme-color" content="#0b1020" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Block52 · Cards on the table. Nothing up our sleeve.</title>
+    <meta name="description" content="Cards on the table. Nothing up our sleeve. Block52 is the blockchain built for card games: every deck locked in before the deal, every pot settled on chain. Texas Hold'em and Omaha, live now." />
+    <meta name="theme-color" content="#07060D" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -15,16 +15,16 @@
     <meta property="og:site_name" content="Block52" />
     <meta property="og:locale" content="en_AU" />
     <meta property="og:url" content="https://block52.xyz/" />
-    <meta property="og:title" content="Block52 · Every hand, on the record" />
-    <meta property="og:description" content="Texas Hold'em on its own Cosmos chain. Every action a transaction, every hand replayable, balances in USDC. Open source, written in Go." />
+    <meta property="og:title" content="Block52 · Cards on the table. Nothing up our sleeve." />
+    <meta property="og:description" content="The blockchain built for card games. Texas Hold'em and Omaha, live now." />
     <meta property="og:image" content="https://block52.xyz/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Block52: Every hand, on the record." />
+    <meta property="og:image:alt" content="Block52: Cards on the table. Nothing up our sleeve." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@block52xyz" />
-    <meta name="twitter:title" content="Block52 · Every hand, on the record" />
-    <meta name="twitter:description" content="Texas Hold'em on its own Cosmos chain. Every hand replayable, balances in USDC." />
+    <meta name="twitter:title" content="Block52 · Cards on the table. Nothing up our sleeve." />
+    <meta name="twitter:description" content="The blockchain built for card games. Texas Hold'em and Omaha, live now." />
     <meta name="twitter:image" content="https://block52.xyz/og-image.png" />
 
     <script type="application/ld+json">
@@ -37,8 +37,7 @@
                     "name": "Block52",
                     "url": "https://block52.xyz/",
                     "logo": "https://block52.xyz/logo-wordmark.png",
-                    "sameAs": ["https://x.com/block52xyz", "https://github.com/block52"],
-                    "parentOrganization": { "@type": "Organization", "name": "Nine High Studios", "url": "https://ninehighstudios.com" }
+                    "sameAs": ["https://x.com/block52xyz", "https://github.com/block52"]
                 },
                 {
                     "@type": "WebSite",
@@ -53,7 +52,7 @@
                     "url": "https://app.block52.xyz",
                     "applicationCategory": "GameApplication",
                     "operatingSystem": "Web",
-                    "description": "Texas Hold'em cash games, Sit & Gos and scheduled tournaments on an open-source Cosmos SDK poker chain, with balances in USDC.",
+                    "description": "Texas Hold'em and Omaha cash games, Sit & Gos and tournaments on Block52, the blockchain built for card games, with balances in USDC.",
                     "publisher": { "@id": "https://block52.xyz/#org" }
                 }
             ]
@@ -62,1647 +61,314 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap"
-        rel="stylesheet"
-    />
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="/site.css" />
     <style>
-        :root {
-            --bg: #0b1020;
-            --bg-2: #111827;
-            --surface: #151d33;
-            --surface-2: #1a2639;
-            --line: rgba(148, 163, 255, 0.14);
-            --text: #eef1fb;
-            --muted: #a3acc7;
-            --faint: #6f7898;
-            --magenta: #c026d3;
-            --violet: #7c3aed;
-            --blue: #3b82f6;
-            --red: #e63950;
-            --card: #f6f1e7;
-            --ink: #111827;
-            --grad: linear-gradient(110deg, var(--magenta) 0%, var(--violet) 50%, var(--blue) 100%);
-            --radius: 16px;
-            --serif: "Fraunces", Georgia, "Times New Roman", serif;
-            --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-            --hand: "Caveat", "Comic Sans MS", cursive;
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            /* The hero glow overhangs the viewport on purpose; never let it scroll sideways. */
-            overflow-x: clip;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--sans);
-            font-size: 17px;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: clip;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        .wrap {
-            width: min(1160px, 100% - 32px);
-            margin-inline: auto;
-        }
-
-        .eyebrow {
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 22px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 16px;
-            text-decoration: none;
-            transition:
-                transform 0.15s ease,
-                box-shadow 0.2s ease,
-                background-color 0.2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .btn-primary {
-            background: var(--grad);
-            color: #fff;
-            box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.7);
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 14px 36px -10px rgba(124, 58, 237, 0.9);
-        }
-
-        .btn-ghost {
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.07);
-        }
-
-        .grad-text {
-            background: var(--grad);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* ---------- Nav ---------- */
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            backdrop-filter: blur(14px);
-            background: rgba(11, 16, 32, 0.72);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .nav .wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 68px;
-            gap: 16px;
-        }
-
-        .nav-logo img {
-            height: 34px;
-            width: auto;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            font-size: 15px;
-            color: var(--muted);
-        }
-
-        .nav-links a {
-            text-decoration: none;
-        }
-
-        .nav-links a:hover {
-            color: var(--text);
-        }
-
-        .nav .btn {
-            padding: 10px 18px;
-            font-size: 15px;
-        }
-
-        /* ---------- Hero ---------- */
-        .hero {
-            position: relative;
-            padding: 96px 0 72px;
-            isolation: isolate;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: -20% -10% auto;
-            height: 720px;
-            z-index: -1;
-            background:
-                radial-gradient(40% 50% at 78% 40%, rgba(124, 58, 237, 0.28), transparent 70%),
-                radial-gradient(35% 45% at 15% 20%, rgba(192, 38, 211, 0.18), transparent 70%),
-                radial-gradient(45% 50% at 60% 90%, rgba(59, 130, 246, 0.16), transparent 70%);
-            /* Fade out instead of ending in a hard edge at the bottom of the hero. */
-            -webkit-mask-image: linear-gradient(#000 55%, transparent);
-            mask-image: linear-gradient(#000 55%, transparent);
-        }
-
-        .hero .wrap {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .hero h1 {
-            font-family: var(--serif);
-            font-weight: 500;
-            font-size: clamp(48px, 7.2vw, 92px);
-            line-height: 1;
-            letter-spacing: -0.02em;
-            margin: 18px 0 26px;
-        }
-
-        .hero h1 em {
-            font-style: italic;
-            font-weight: 700;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .hero h1 em svg {
-            position: absolute;
-            left: 2%;
-            bottom: -0.16em;
-            width: 96%;
-            height: 0.28em;
-            overflow: visible;
-        }
-
-        .hero p.lead {
-            font-size: 19px;
-            color: var(--muted);
-            max-width: 34em;
-            margin: 0 0 34px;
-        }
-
-        .hero-ctas {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .hero-note {
-            margin-top: 22px;
-            font-size: 14px;
-            color: var(--faint);
-        }
-
-        /* Cards + chips illustration */
-        .table-art {
-            position: relative;
-            aspect-ratio: 1 / 0.9;
-            max-width: 480px;
-            justify-self: center;
-            width: 100%;
-        }
-
-        .playing-card {
-            position: absolute;
-            width: 46%;
-            aspect-ratio: 5 / 7;
-            border-radius: 14px;
-            background: var(--card);
-            color: var(--ink);
-            box-shadow:
-                0 30px 60px -20px rgba(0, 0, 0, 0.7),
-                inset 0 0 0 1px rgba(0, 0, 0, 0.06);
-            font-family: var(--serif);
-            padding: 6% 7%;
-        }
-
-        .playing-card .corner {
-            font-weight: 700;
-            font-size: clamp(22px, 3vw, 34px);
-            line-height: 0.9;
-        }
-
-        .playing-card .pip {
-            position: absolute;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            font-size: clamp(64px, 9vw, 110px);
-        }
-
-        .playing-card.red {
-            color: var(--red);
-        }
-
-        .card-a {
-            left: 8%;
-            top: 6%;
-            transform: rotate(-11deg);
-            animation: float-a 7s ease-in-out infinite;
-        }
-
-        .card-k {
-            left: 42%;
-            top: 2%;
-            transform: rotate(9deg);
-            animation: float-k 7s ease-in-out infinite;
-        }
-
-        @keyframes float-a {
-            50% {
-                transform: rotate(-9deg) translateY(-8px);
-            }
-        }
-
-        @keyframes float-k {
-            50% {
-                transform: rotate(11deg) translateY(-12px);
-            }
-        }
-
-        .chips {
-            position: absolute;
-            left: 14%;
-            right: 6%;
-            bottom: 2%;
-            display: flex;
-            align-items: flex-end;
-            gap: 4%;
-        }
-
-        .stack {
-            display: flex;
-            flex-direction: column-reverse;
-        }
-
-        .chip {
-            width: clamp(54px, 7vw, 78px);
-            height: clamp(12px, 1.6vw, 17px);
-            border-radius: 50%;
-            margin-top: -6px;
-            background:
-                repeating-conic-gradient(from 0deg, #fff 0 12deg, transparent 12deg 45deg),
-                var(--c, var(--violet));
-            box-shadow:
-                inset 0 -3px 0 rgba(0, 0, 0, 0.25),
-                0 2px 0 rgba(0, 0, 0, 0.35);
-        }
-
-        .proof {
-            position: absolute;
-            right: -2%;
-            top: 58%;
-            background: rgba(21, 29, 51, 0.92);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: 13px;
-            box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(6px);
-        }
-
-        .proof b {
-            display: block;
-            font-size: 14px;
-        }
-
-        .proof .ok {
-            color: #4ade80;
-            margin-right: 6px;
-        }
-
-        .proof code {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .scribble {
-            position: absolute;
-            left: -4%;
-            bottom: 30%;
-            font-family: var(--hand);
-            font-size: 26px;
-            color: #f0abfc;
-            transform: rotate(-6deg);
-        }
-
-        /* ---------- Fact strip ---------- */
-        .facts {
-            border-block: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.015);
-        }
-
-        .facts .wrap {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .fact {
-            padding: 26px 20px;
-            display: flex;
-            gap: 14px;
-            align-items: center;
-        }
-
-        .fact + .fact {
-            border-left: 1px solid var(--line);
-        }
-
-        .fact .suit {
-            font-size: 26px;
-            line-height: 1;
-        }
-
-        .fact strong {
-            display: block;
-            font-size: 15px;
-        }
-
-        .fact span {
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        /* ---------- Sections ---------- */
-        section.block {
-            padding: 110px 0;
-        }
-
-        .section-head {
-            max-width: 720px;
-            margin-bottom: 56px;
-        }
-
-        .section-head h2 {
-            font-family: var(--serif);
-            font-weight: 500;
-            font-size: clamp(36px, 4.6vw, 56px);
-            line-height: 1.05;
-            letter-spacing: -0.015em;
-            margin: 12px 0 18px;
-        }
-
-        .section-head h2 em {
-            font-style: italic;
-            font-weight: 700;
-        }
-
-        .section-head p {
-            color: var(--muted);
-            margin: 0;
-            font-size: 18px;
-        }
-
-        /* Steps */
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            counter-reset: step;
-        }
-
-        .step {
-            position: relative;
-            padding: 28px 24px;
-            border-radius: var(--radius);
-            background: var(--surface);
-            border: 1px solid var(--line);
-        }
-
-        .step::before {
-            counter-increment: step;
-            content: counter(step, decimal-leading-zero);
-            font-family: var(--serif);
-            font-style: italic;
-            font-size: 40px;
-            line-height: 1;
-            display: block;
-            margin-bottom: 18px;
-        }
-
-        .step:nth-child(1)::before {
-            color: var(--magenta);
-        }
-
-        .step:nth-child(2)::before {
-            color: #a855f7;
-        }
-
-        .step:nth-child(3)::before {
-            color: var(--violet);
-        }
-
-        .step:nth-child(4)::before {
-            color: var(--blue);
-        }
-
-        .step h3 {
-            margin: 0 0 8px;
-            font-size: 18px;
-        }
-
-        .step p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        /* Features */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .feature {
-            padding: 30px 28px;
-            border-radius: var(--radius);
-            background: linear-gradient(180deg, var(--surface) 0%, rgba(21, 29, 51, 0.4) 100%);
-            border: 1px solid var(--line);
-        }
-
-        .feature .icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            font-size: 22px;
-            margin-bottom: 18px;
-            background: rgba(124, 58, 237, 0.14);
-            border: 1px solid rgba(124, 58, 237, 0.35);
-        }
-
-        .feature h3 {
-            margin: 0 0 8px;
-            font-size: 19px;
-        }
-
-        .feature p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .feature code {
-            font-size: 13px;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 2px 6px;
-            border-radius: 6px;
-        }
-
-        /* Formats */
-        .formats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .format {
-            position: relative;
-            overflow: hidden;
-            padding: 34px 30px 30px;
-            border-radius: var(--radius);
-            border: 1px solid var(--line);
-            background: var(--surface-2);
-        }
-
-        .format .big-suit {
-            position: absolute;
-            right: -10px;
-            top: -26px;
-            font-size: 150px;
-            line-height: 1;
-            opacity: 0.08;
-        }
-
-        .format h3 {
-            font-family: var(--serif);
-            font-size: 30px;
-            font-weight: 600;
-            margin: 0 0 6px;
-        }
-
-        .format .tag {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 18px;
-            background: rgba(74, 222, 128, 0.12);
-            color: #4ade80;
-            border: 1px solid rgba(74, 222, 128, 0.3);
-        }
-
-        .format .tag.soon {
-            background: rgba(251, 191, 36, 0.1);
-            color: #fbbf24;
-            border-color: rgba(251, 191, 36, 0.3);
-        }
-
-        .format p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        /* Node CTA */
-        .node {
-            border-radius: 24px;
-            padding: 56px;
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 40px;
-            align-items: center;
-            background:
-                radial-gradient(60% 120% at 100% 0%, rgba(59, 130, 246, 0.25), transparent 60%),
-                radial-gradient(60% 120% at 0% 100%, rgba(192, 38, 211, 0.22), transparent 60%),
-                var(--surface);
-            border: 1px solid var(--line);
-        }
-
-        .node h2 {
-            font-family: var(--serif);
-            font-weight: 500;
-            font-size: clamp(32px, 3.8vw, 46px);
-            line-height: 1.08;
-            margin: 10px 0 16px;
-        }
-
-        .node p {
-            color: var(--muted);
-            margin: 0 0 26px;
-        }
-
-        .terminal {
-            font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-            font-size: 13.5px;
-            line-height: 1.7;
-            background: #070b16;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 20px 22px;
-            color: #c7d2fe;
-            overflow-x: auto;
-        }
-
-        .terminal .dim {
-            color: var(--faint);
-        }
-
-        .terminal .g {
-            color: #4ade80;
-        }
-
-        /* Studio */
-        .studio {
-            text-align: center;
-            max-width: 760px;
-            margin-inline: auto;
-        }
-
-        .studio blockquote {
-            font-family: var(--serif);
-            font-style: italic;
-            font-size: clamp(26px, 3.2vw, 38px);
-            line-height: 1.25;
-            margin: 18px 0 24px;
-        }
-
-        .studio p {
-            color: var(--muted);
-        }
-
-        .studio a {
-            color: #f0abfc;
-        }
-
-        .suits-row {
-            font-size: 22px;
-            letter-spacing: 0.5em;
-        }
-
-        .suits-row .r {
-            color: var(--red);
-        }
-
-        /* Final CTA */
-
-
-
-
-
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--line);
-            padding: 48px 0 40px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        footer .wrap {
-            display: grid;
-            grid-template-columns: 1.5fr repeat(3, 1fr);
-            gap: 32px;
-        }
-
-        footer h4 {
-            color: var(--text);
-            font-size: 14px;
-            margin: 0 0 12px;
-        }
-
-        footer ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 8px;
-        }
-
-        footer a {
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: var(--text);
-        }
-
-        footer .brand img {
-            height: 28px;
-            width: auto;
-            margin-bottom: 14px;
-        }
-
-        .legal {
-            grid-column: 1 / -1;
-            border-top: 1px solid var(--line);
-            padding-top: 22px;
-            margin-top: 8px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 12px;
-            color: var(--faint);
-            font-size: 13px;
-        }
-
-
-        /* ---------- Real hand ---------- */
-        .real-hand {
-            margin: 0 auto;
-            max-width: 980px;
-        }
-
-        .real-hand img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: var(--radius);
-            border: 1px solid var(--line);
-            box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
-        }
-
-        .real-hand figcaption {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 8px 20px;
-            margin-top: 14px;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .real-hand figcaption b {
-            color: var(--text);
-        }
-
-        .real-hand a {
-            color: var(--text);
-        }
-
-        .tag-real {
-            display: inline-block;
-            margin-right: 8px;
-            padding: 2px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #052e1c;
-            background: #34d399;
-        }
-
-        /* ---------- Protocol ---------- */
-        .protocol {
-            display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .spec {
-            display: grid;
-            grid-template-columns: max-content 1fr;
-            gap: 0;
-            margin: 0;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            overflow: hidden;
-        }
-
-        .spec dt,
-        .spec dd {
-            margin: 0;
-            padding: 14px 18px;
-            border-top: 1px solid var(--line);
-            font-size: 15px;
-        }
-
-        .spec dt:first-of-type,
-        .spec dd:first-of-type {
-            border-top: 0;
-        }
-
-        .spec dt {
-            color: var(--faint);
-            background: rgba(21, 29, 51, 0.6);
-            font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-            font-size: 13px;
-            letter-spacing: 0.02em;
-        }
-
-        .spec dd {
-            color: var(--muted);
-        }
-
-        .spec dd b {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .code-stack {
-            display: grid;
-            gap: 16px;
-            min-width: 0;
-        }
-
-        .code-file {
-            margin: 0;
-            min-width: 0;
-        }
-
-        .code-file figcaption {
-            font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-            font-size: 12.5px;
-            color: var(--faint);
-            margin: 0 0 6px 4px;
-        }
-
-        .terminal .k {
-            color: #f0abfc;
-        }
-
-        .terminal .s {
-            color: #93c5fd;
-        }
-
-        .terminal .c {
-            color: var(--faint);
-            font-style: italic;
-        }
-
-        .proofs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 40px;
-        }
-
-        .proof-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 22px 22px 20px;
-        }
-
-        .proof-card .num {
-            font-family: var(--serif);
-            font-size: clamp(30px, 3.6vw, 40px);
-            font-weight: 700;
-            line-height: 1.05;
-            color: var(--text);
-        }
-
-        .proof-card .num small {
-            font-size: 0.55em;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .proof-card p {
-            margin: 10px 0 0;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .proof-card code {
-            font-size: 12.5px;
-            color: var(--faint);
-        }
-
-        /* ---------- Distribution ---------- */
-        .dist {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 24px 20px 18px;
-        }
-
-        .dist-chart {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .dist-chart .grid {
-            stroke: rgba(148, 163, 255, 0.1);
-        }
-
-        .dist-chart .axis {
-            fill: var(--faint);
-            font: 11px var(--sans);
-        }
-
-        .dist-chart .rank {
-            fill: var(--muted);
-            font-weight: 600;
-        }
-
-        .dist-chart .bar {
-            fill: #a5b4fc;
-        }
-
-        .dist-chart .bar.red {
-            fill: var(--red);
-        }
-
-        .dist-chart .bar:hover {
-            fill: #fff;
-        }
-
-        .dist-chart .expected {
-            stroke: #fff;
-            stroke-width: 1.5;
-            stroke-dasharray: 6 5;
-            opacity: 0.8;
-        }
-
-        .dist-chart .exp-label {
-            fill: #fff;
-        }
-
-        .dist-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 22px;
-            margin-top: 10px;
-            color: var(--faint);
-            font-size: 13px;
-        }
-
-        .dist-legend i {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-            margin-right: 6px;
-            vertical-align: -1px;
-        }
-
-        .chi {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 16px;
-        }
-
-        .chi div {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 16px 18px;
-        }
-
-        .chi b {
-            display: block;
-            color: var(--text);
-            font-size: 15px;
-        }
-
-        .chi span {
-            color: var(--muted);
-            font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-            font-size: 13px;
-        }
-
-        .chi .pass {
-            float: right;
-            color: #34d399;
-            font-family: var(--sans);
-            font-weight: 700;
-            font-size: 12px;
-            letter-spacing: 0.06em;
-        }
-
-        .dist-note {
-            margin-top: 16px;
-            color: var(--faint);
-            font-size: 14px;
-        }
-
-        .dist-note a {
-            color: var(--muted);
-        }
-
-        @media (max-width: 960px) {
-            .protocol {
-                grid-template-columns: 1fr;
-            }
-
-            .proofs,
-            .chi {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .dist {
-                padding: 16px 12px 12px;
-                overflow-x: auto;
-            }
-
-            .dist-chart {
-                min-width: 720px;
-            }
-
-            .spec {
-                grid-template-columns: 1fr;
-            }
-
-            .spec dd {
-                border-top: 0;
-                padding-top: 0;
-            }
-        }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 960px) {
-            .hero .wrap,
-            .node {
-                grid-template-columns: 1fr;
-            }
-
-            .table-art {
-                max-width: 400px;
-            }
-
-            .steps {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .features,
-            .formats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .facts .wrap {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .fact:nth-child(3) {
-                border-left: 0;
-            }
-
-            .fact:nth-child(n + 3) {
-                border-top: 1px solid var(--line);
-            }
-
-            footer .wrap {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            footer .brand {
-                grid-column: 1 / -1;
-            }
-        }
-
-        @media (max-width: 680px) {
-            body {
-                font-size: 16px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 56px 0 48px;
-            }
-
-            .steps,
-            .features,
-            .formats,
-            .facts .wrap {
-                grid-template-columns: 1fr;
-            }
-
-            .fact + .fact {
-                border-left: 0;
-                border-top: 1px solid var(--line);
-            }
-
-            section.block {
-                padding: 72px 0;
-            }
-
-            .node {
-                padding: 32px 22px;
-            }
-
-            .proof {
-                right: 0;
-            }
-
-            .scribble {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            .card-a,
-            .card-k {
-                animation: none;
-            }
-
-            .btn {
-                transition: none;
-            }
-        }
-    </style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: one confident hero with the flagship table, a trust bar, then three short sections (fairness, Circles, validators) and a hard close. */
+.hero{padding-block:clamp(48px,7vw,96px) clamp(36px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-copy{display:grid;gap:24px;min-width:0}
+.hero-copy h1{font-size:clamp(40px,5vw,66px)}
+.hero-copy .lede{max-width:50ch}
+.live{font-size:14px;color:var(--muted)} .live b{color:var(--fg);font-weight:600}
+.stage{position:relative;perspective:1500px;min-width:0}
+.stage .tbl{transform:rotateX(16deg);transform-origin:50% 60%}
+.receipt{position:relative;margin:70px 0 0 auto;width:fit-content;display:grid;gap:4px;padding:12px 16px;border-radius:14px;background:rgba(8,6,20,.9);border:1px solid rgba(52,211,153,.35);box-shadow:0 20px 50px -20px rgba(0,0,0,.9);font-size:13px;max-width:280px}
+.receipt .t{display:flex;gap:8px;align-items:center;font-weight:600}
+.receipt .t::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--good);color:#04110B;font-size:11px;font-weight:800}
+.receipt .m{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.chips{position:absolute;left:3%;bottom:22px}
+.chiprow{display:flex;gap:6px;align-items:flex-end}
+.chiprow .chipsvg{width:64px;height:auto;display:block}
+.chiprow.big{justify-content:center;gap:18px;margin-bottom:36px}
+.chiprow.big .chipsvg{width:120px}
+/* trust bar */
+.trust{border-block:1px solid var(--line);background:rgba(13,11,23,.6)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:28px}
+.trust .it{display:grid;gap:4px;padding:2px 24px;border-left:1px solid var(--line);min-width:0}
+.trust .it:first-child{border-left:0;padding-left:0}
+.trust b{font-size:16px;font-weight:600}
+.trust span{color:var(--muted);font-size:14px}
+/* statement grid */
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pt{padding:28px 26px;display:grid;gap:10px;align-content:start}
+.pt h3{font-size:clamp(20px,1.8vw,24px)}
+.pt p{color:var(--muted);font-size:16px}
+.pt .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--panel2);border:1px solid var(--line2)}
+/* circles */
+.circles{background:linear-gradient(180deg,transparent,rgba(124,58,237,.08) 18%,rgba(59,130,246,.06) 82%,transparent)}
+.cir{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.cir .copy{display:grid;gap:22px}
+.clist{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:6px}
+.clist div{display:grid;gap:4px;align-content:start}
+.clist b{font-size:17px}
+.clist span{color:var(--muted);font-size:15px}
+.cir .row{margin-top:6px}
+.cir .nh{color:var(--faint);font-size:14px}
+.cir .nh a{color:var(--vi2)}
+.cvis{display:grid;gap:16px}
+.rating{padding:22px;display:grid;gap:14px}
+.rating .rh{display:flex;align-items:center;gap:16px}
+.grade{flex:none;width:64px;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-family:var(--disp);font-size:34px;font-weight:700;background:var(--grad);color:#fff}
+.rating .rh b{display:block;font-size:17px}
+.rating .rh p{color:var(--muted);font-size:13.5px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.bar .tr{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.bar .tr span{display:block;height:100%;border-radius:9px;background:var(--grad)}
+.bar .v{font-family:var(--mono);font-size:12px;color:var(--fg);text-align:right}
+.ally{padding:18px 20px}
+.ally svg{width:100%;height:auto;display:block}
+.money{background:linear-gradient(180deg,transparent,rgba(59,130,246,.06) 40%,transparent)}
+.mny{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.mny .copy{display:grid;gap:20px}
+.wal{padding:26px;display:grid;gap:14px;max-width:440px;justify-self:end;width:100%}
+.wal .wt{display:flex;justify-content:space-between;align-items:center}
+.wal .addr{color:var(--faint);font-size:12.5px}
+.wal .bal{font-family:var(--disp);font-size:40px;font-weight:600;letter-spacing:-.03em}
+.wal .bal small{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+.wrow{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.wrow b{color:var(--fg);font-weight:600}
+.wbtn{display:flex;gap:10px;margin-top:4px}.wbtn .btn{flex:1}
+.wnote{color:var(--faint);font-size:12px;text-align:right}
+.clist .wide{grid-column:1/-1}
+.acap{color:var(--muted);font-size:14px;margin-bottom:6px}
+/* validators */
+.node{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.node .copy{display:grid;gap:20px}
+/* close */
+.close{text-align:center;padding-block:clamp(80px,10vw,132px)}
+.close h2{font-size:clamp(34px,4.6vw,60px);max-width:16ch;margin:0 auto;margin-bottom:34px}
+@media (max-width:980px){
+  .hero .wrap,.cir,.node,.mny{grid-template-columns:1fr}
+  .wal{justify-self:stretch;max-width:none}
+  .stage{max-width:620px;margin:0 auto;width:100%}
+  .trust .wrap{grid-template-columns:1fr 1fr;row-gap:20px}
+  .trust .it:nth-child(3){border-left:0;padding-left:0}
+  .pts{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .trust .wrap{grid-template-columns:1fr}
+  .trust .it{border-left:0;padding-left:0}
+  .clist{grid-template-columns:1fr}
+  .receipt{margin:40px auto 0;max-width:none}
+  .chips{display:none}
+  .bar{grid-template-columns:104px 1fr 28px}
+  .hero-copy .row .btn{flex:1}
+}
+</style>
 </head>
 <body>
-    <header class="nav">
-        <div class="wrap">
-            <a class="nav-logo" href="/" aria-label="Block52 home"><img src="/logo-wordmark.png" alt="Block52" width="159" height="34" /></a>
-            <nav class="nav-links" aria-label="Sections">
-                <a href="#protocol">Protocol</a>
-                <a href="#how">How it works</a>
-                <a href="#features">Why on chain</a>
-                <a href="#formats">Games</a>
-                <a href="#nodes">Run a node</a>
-            </nav>
-            <a class="btn btn-primary" href="https://play.texashodl.net">Play now</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" aria-label="Block52 home"><img class="logo" src="/logo-wordmark.png" alt="block52" width="122" height="26"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#fair">Fairness</a>
+      <a href="#circles">Circles</a>
+      <a href="#node">Validators</a>
+      <a href="/protocol.html">Protocol</a>
+    </nav>
+    <div class="acts">
+      <a class="btn o" href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a>
+      <a class="btn g" href="https://app.block52.xyz">Play now</a>
+      <button class="menu-b" id="menu-b" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="#fair">Fairness</a><a href="#circles">Circles</a><a href="#node">Validators</a><a href="/protocol.html">Protocol</a><a href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">♠ Fair play, hard-coded</span>
+      <h1>Cards on the table. <span class="gt">Nothing up our sleeve.</span></h1>
+      <p class="lede">Block52 is the blockchain built for card games. Every deck is locked in before the deal, every pot is settled on chain, and every hand can be checked the second it ends.</p>
+      <div class="row">
+        <a class="btn g xl" href="https://app.block52.xyz">Take your seat <span class="ar">→</span></a>
+        <a class="btn o xl" href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a>
+      </div>
+      <p class="live"><span class="pill live" style="margin-right:10px">Live</span><b>Texas Hold'em and Omaha.</b> Cash games, Sit &amp; Gos and tournaments.</p>
+    </div>
+    <div class="stage" aria-label="A Block52 table mid-hand">
+      <div class="tbl">
+        <div class="rim"></div>
+        <div class="felt"><div class="ring"></div><div class="wm"></div></div>
+        <div class="pot num">Pot $86.40</div>
+        <div class="board">
+          <div class="cd"><span class="r">A</span><span class="s">♠</span><span class="p">♠</span></div>
+          <div class="cd red"><span class="r">K</span><span class="s">♥</span><span class="p">♥</span></div>
+          <div class="cd"><span class="r">9</span><span class="s">♣</span><span class="p">♣</span></div>
+          <div class="cd red"><span class="r">Q</span><span class="s">♦</span><span class="p">♦</span></div>
+          <div class="cd back"></div>
         </div>
-    </header>
+        <div class="seat" style="left:50%;top:94%"><div class="hc"><div class="cd red"><span class="r">A</span><span class="s">♥</span><span class="p">♥</span></div><div class="cd"><span class="r">Q</span><span class="s">♣</span><span class="p">♣</span></div></div><div class="av"><img src="/avatars/nft/sape-790.jpg" alt=""></div><div class="pl">You<b>$310.00</b></div></div>
+        <div class="seat" style="left:11%;top:72%"><div class="av"><img src="/avatars/nft/moonbird-2642.jpg" alt=""></div><div class="pl">Mika<b>$236.50</b></div></div>
+        <div class="seat turn" style="left:11%;top:26%"><div class="av"><img src="/avatars/nft/sape-331.jpg" alt=""></div><div class="pl">Leon V<b>$518.00</b></div></div>
+        <div class="seat" style="left:50%;top:6%"><div class="av"><img src="/avatars/nft/pudgy-52.jpg" alt=""></div><div class="pl">Ana<b>$402.25</b></div></div>
+        <div class="seat" style="left:89%;top:26%"><div class="av"><img src="/avatars/nft/noun-52.jpg" alt=""></div><div class="pl">Jade<b>$198.00</b></div></div>
+        <div class="seat" style="left:89%;top:72%"><div class="av"><img src="/avatars/nft/madlad-sq.jpg" alt=""></div><div class="pl">Aroha<b>$604.10</b></div></div>
+        <div class="dealer" style="left:30%;top:80%">D</div>
+      </div>
+      <div class="chips chiprow" aria-hidden="true"><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fh1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F472B6"/><stop offset="1" stop-color="#C026D3"/></linearGradient><linearGradient id="sh1" x1="0" x2="1"><stop offset="0" stop-color="#7A1677"/><stop offset=".45" stop-color="#C026D3"/><stop offset=".55" stop-color="#C026D3"/><stop offset="1" stop-color="#7A1677"/></linearGradient><linearGradient id="hh1" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mh1" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gh1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gh1)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sh1)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fh1)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fh1)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mh1)"/><circle r="56" fill="url(#hh1)"/></g></svg><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fh2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="sh2" x1="0" x2="1"><stop offset="0" stop-color="#3F1D8C"/><stop offset=".45" stop-color="#7C3AED"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#3F1D8C"/></linearGradient><linearGradient id="hh2" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mh2" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gh2"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gh2)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sh2)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fh2)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fh2)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mh2)"/><circle r="56" fill="url(#hh2)"/></g></svg><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fh3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient><linearGradient id="sh3" x1="0" x2="1"><stop offset="0" stop-color="#1E3F8F"/><stop offset=".45" stop-color="#3B82F6"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#1E3F8F"/></linearGradient><linearGradient id="hh3" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mh3" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gh3"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gh3)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sh3)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fh3)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fh3)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mh3)"/><circle r="56" fill="url(#hh3)"/></g></svg></div>
+      <a class="receipt" href="https://app.block52.xyz/explorer">
+        <span class="t">Hand settled on chain</span>
+        <span class="m num">hand <span data-live="lasthand">5,184</span> on Block52 · block <span data-live="block">1,350,020</span></span>
+        <span class="m">check it yourself ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <main>
-        <section class="hero">
-            <div class="wrap">
-                <div>
-                    <span class="eyebrow">♠ The poker blockchain</span>
-                    <h1>
-                        Every hand,<br />
-                        <em
-                            ><span class="grad-text">on the record.</span
-                            ><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="u" x1="0" x2="1">
-                                        <stop offset="0" stop-color="#c026d3" />
-                                        <stop offset="1" stop-color="#3b82f6" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M4 14 C 70 4, 150 4, 296 10" fill="none" stroke="url(#u)" stroke-width="5" stroke-linecap="round" /></svg
-                        ></em>
-                    </h1>
-                    <p class="lead">
-                        Block52 is Texas Hold'em on its own chain. Every bet, call and fold is a transaction, every finished hand can be replayed by
-                        anyone, and your balance is held on chain in USDC, not in our database.
-                    </p>
-                    <div class="hero-ctas">
-                        <a class="btn btn-primary" href="https://play.texashodl.net">Take a seat <span aria-hidden="true">→</span></a>
-                        <a class="btn btn-ghost" href="#how">How it works</a>
-                    </div>
-                    <p class="hero-note">Cash games, Sit &amp; Gos and tournaments running now · Open source · Independent validators</p>
-                </div>
+<section class="trust" aria-label="Why Block52">
+  <div class="wrap">
+    <div class="it"><b>Provably fair</b><span>Verify any hand, start to finish.</span></div>
+    <div class="it"><b>For your eyes only</b><span>Hole cards sealed until showdown.</span></div>
+    <div class="it"><b>Instant cash-outs</b><span>USDC straight to your wallet.</span></div>
+    <div class="it"><b>Host your own game</b><span>Start a Circle in minutes.</span></div>
+  </div>
+</section>
 
-                <div class="table-art" aria-hidden="true">
-                    <div class="playing-card card-a">
-                        <div class="corner">A<br />♠</div>
-                        <div class="pip">♠</div>
-                    </div>
-                    <div class="playing-card red card-k">
-                        <div class="corner">K<br />♥</div>
-                        <div class="pip">♥</div>
-                    </div>
-                    <div class="chips">
-                        <div class="stack">
-                            <div class="chip" style="--c: #c026d3"></div>
-                            <div class="chip" style="--c: #c026d3"></div>
-                            <div class="chip" style="--c: #c026d3"></div>
-                            <div class="chip" style="--c: #c026d3"></div>
-                        </div>
-                        <div class="stack">
-                            <div class="chip" style="--c: #7c3aed"></div>
-                            <div class="chip" style="--c: #7c3aed"></div>
-                            <div class="chip" style="--c: #7c3aed"></div>
-                            <div class="chip" style="--c: #7c3aed"></div>
-                            <div class="chip" style="--c: #7c3aed"></div>
-                            <div class="chip" style="--c: #7c3aed"></div>
-                        </div>
-                        <div class="stack">
-                            <div class="chip" style="--c: #3b82f6"></div>
-                            <div class="chip" style="--c: #3b82f6"></div>
-                            <div class="chip" style="--c: #3b82f6"></div>
-                        </div>
-                        <div class="stack">
-                            <div class="chip" style="--c: #e63950"></div>
-                            <div class="chip" style="--c: #e63950"></div>
-                            <div class="chip" style="--c: #e63950"></div>
-                            <div class="chip" style="--c: #e63950"></div>
-                            <div class="chip" style="--c: #e63950"></div>
-                        </div>
-                    </div>
-                    <div class="proof">
-                        <b><span class="ok">✓</span>Hand #60 settled on chain</b>
-                        <code>replay: /table/0x64a6…?hand=60</code>
-                    </div>
-                    <div class="scribble">check it yourself ↘</div>
-                </div>
-            </div>
-        </section>
+<section class="sec" id="fair">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Fairness</span><h2>Trust the deal.</h2><p class="lede">We show our hand. You keep yours.</p></div>
+    <div class="pts">
+      <article class="panel pt"><span class="ic"><span class="gt">♠</span></span><h3>Shuffled by the network.</h3><p>Independent validators randomise every deck together. Pure chance, every hand.</p></article>
+      <article class="panel pt"><span class="ic"><span class="gt">♥</span></span><h3>Same odds for every player.</h3><p>One public codebase runs the lot. No hidden settings, no special accounts.</p></article>
+      <article class="panel pt"><span class="ic"><span class="gt">♣</span></span><h3>Sealed until showdown.</h3><p>Your hole cards open for you alone. No admin view, no master key.</p></article>
+      <article class="panel pt"><span class="ic"><span class="gt">♦</span></span><h3>Settle any argument.</h3><p>Every hand you play is saved for good and replays in one tap.</p></article>
+    </div>
+  </div>
+</section>
 
-        <div class="facts">
-            <div class="wrap">
-                <div class="fact">
-                    <span class="suit">♠</span>
-                    <div><strong>Its own blockchain</strong><span>Built on Cosmos SDK</span></div>
-                </div>
-                <div class="fact">
-                    <span class="suit" style="color: var(--red)">♥</span>
-                    <div><strong>Balances in USDC</strong><span>Withdraw to Ethereum</span></div>
-                </div>
-                <div class="fact">
-                    <span class="suit" style="color: var(--red)">♦</span>
-                    <div><strong>Every hand replayable</strong><span>Shareable links</span></div>
-                </div>
-                <div class="fact">
-                    <span class="suit">♣</span>
-                    <div><strong>Open source</strong><span>Read the code</span></div>
-                </div>
-            </div>
+<section class="sec money" id="money">
+  <div class="wrap mny">
+    <div class="copy">
+      <span class="eyebrow">Your money</span>
+      <h2>Your keys. <span class="gt">Your chips.</span></h2>
+      <p class="lede">Your balance sits in a wallet only you hold. Cash out any time, no approval needed.</p>
+      <div class="row"><a class="btn g xl" href="https://app.block52.xyz">Take your seat <span class="ar">→</span></a></div>
+    </div>
+    <div class="panel wal" aria-label="Example wallet">
+      <div class="wt"><span class="pill">Your wallet</span><span class="mono addr">b521…7h3k</span></div>
+      <div class="bal num">$1,240.00 <small>USDC</small></div>
+      <div class="wrow"><span>At the table</span><b class="num">$310.00</b></div>
+      <div class="wrow"><span>Ready to cash out</span><b class="num">$930.00</b></div>
+      <div class="wbtn"><span class="btn g">Cash out</span><span class="btn o">Add funds</span></div>
+      <p class="wnote">Example balance</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec circles" id="circles">
+  <div class="wrap cir">
+    <div class="copy">
+      <span class="eyebrow">Circles</span>
+      <h2>Own the room.</h2>
+      <p class="lede">You build the circle. We run the rest.</p>
+      <div class="clist">
+        <div><b>Open tonight.</b><span>Your name, your look, your link.</span></div>
+        <div><b>The money runs itself.</b><span>Buy-ins, cash-outs and your cut of every pot settle on chain, automatically. No cashier, no spreadsheets.</span></div>
+        <div><b>The tables run themselves.</b><span>Cash games, tournaments, blinds and payouts, around the clock.</span></div>
+        <div><b>The security runs itself.</b><span>Automatic cheating checks on every hand, and a public rating that shows you run a clean room.</span></div>
+        <div class="wide"><b>Your only job: your people.</b><span>Bring your crew, grow your circle, and your cut grows with it.</span></div>
+      </div>
+      <div class="row"><a class="btn g xl" href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle <span class="ar">→</span></a></div>
+      <p class="nh">Custom builds by <a href="https://ninehighstudios.com">Nine High Studios</a>.</p>
+    </div>
+    <div class="cvis">
+      <div class="panel rating" aria-label="Example Circle rating">
+        <div class="rh"><span class="grade">A</span><div><b>Southside Circle</b><p>Circle rating · example</p></div></div>
+        <div class="bars">
+          <div class="bar"><span>Network fees</span><span class="tr"><span style="width:88%"></span></span><span class="v">88</span></div>
+          <div class="bar"><span>Hands played</span><span class="tr"><span style="width:84%"></span></span><span class="v">84</span></div>
+          <div class="bar"><span>Cheating checks</span><span class="tr"><span style="width:100%"></span></span><span class="v">100</span></div>
+          <div class="bar"><span>Player happiness</span><span class="tr"><span style="width:91%"></span></span><span class="v">91</span></div>
         </div>
+      </div>
+      <div class="panel gb ally"><p class="acap">Join an Alliance and share players across Circles.</p>
+        <svg viewBox="0 0 480 240" role="img" aria-label="Four Circles sharing tables through one Alliance">
+          <defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C026D3"/><stop offset=".5" stop-color="#7C3AED"/><stop offset="1" stop-color="#3B82F6"/></linearGradient><radialGradient id="fg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#2A1F6E"/><stop offset="1" stop-color="#0A0820"/></radialGradient></defs>
+          <g stroke="url(#lg)" stroke-width="1.5" stroke-dasharray="4 5" fill="none" opacity=".8"><path d="M86 52 L240 120"/><path d="M394 52 L240 120"/><path d="M86 188 L240 120"/><path d="M394 188 L240 120"/></g>
+          <g fill="#0D0B17" stroke="rgba(255,255,255,.16)"><circle cx="86" cy="52" r="36"/><circle cx="394" cy="52" r="36"/><circle cx="86" cy="188" r="36"/><circle cx="394" cy="188" r="36"/></g>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12" fill="#F4F2FA" text-anchor="middle" font-weight="600"><text x="86" y="56">Southside</text><text x="394" y="56">Night Owls</text><text x="86" y="192">The Rail</text><text x="394" y="192">Hi-Lo</text></g>
+          <ellipse cx="240" cy="120" rx="92" ry="48" fill="url(#lg)"/><ellipse cx="240" cy="120" rx="86" ry="42" fill="url(#fg)"/>
+          <text x="240" y="117" text-anchor="middle" font-family="Unbounded,system-ui,sans-serif" font-size="14" font-weight="600" fill="#fff">Alliance</text>
+          <text x="240" y="135" text-anchor="middle" font-family="Geist Mono,ui-monospace,monospace" font-size="10.5" fill="#C4B5FD">shared tables</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <section class="block" id="showdown">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">Showdown</span>
-                    <h2>Nine seats. <em>One record.</em></h2>
-                    <p>
-                        A real hand from a nine-player tournament on mainnet. Who showed, what they held, which five cards played and who
-                        took the pot are all written to the chain, so anyone can replay it afterwards.
-                    </p>
-                </div>
-                <figure class="real-hand">
-                    <img src="hand-14.webp" width="2000" height="1189" loading="lazy" alt="Block52 replay of hand 14 from a nine-player tournament: seat 2 holds three of diamonds and three of spades and wins 1,990 chips with a full house, threes over nines, on a board of 7 of clubs, 9 of hearts, 4 of clubs, 3 of hearts, 9 of spades, against ace-king of clubs." />
-                    <figcaption>
-                        <span><span class="tag-real">Real hand</span><b>Hand #14</b> of a nine-player tournament, 31 Oct 2026: 3♦3♠ all in, A♣K♣ calls, the river 9♠ makes threes full.</span>
-                        <a href="https://app.block52.xyz/table/0x43a299076e7434ec142f57ed198c94db1bcca01809d385034589e854967f2920?hand=14">Replay it on chain →</a>
-                    </figcaption>
-                </figure>
-            </div>
-        </section>
+<section class="sec" id="node">
+  <div class="wrap node">
+    <div class="copy">
+      <span class="eyebrow">Validators</span>
+      <h2>Be the <span class="gt">network.</span></h2>
+      <p class="lede">Run a validator, secure every hand, and earn as the network grows.</p>
+      <div class="row"><a class="btn g" href="https://app.block52.xyz/nodes">Become a validator</a><a class="btn o" href="https://app.block52.xyz/nodes">Node portal</a></div>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span>~/pokerchain</span><button type="button" data-copy="pokerchaind init my-node --chain-id pokerchain&#10;pokerchaind start">Copy</button></div>
+      <pre><span class="k">$</span> pokerchaind init my-node --chain-id pokerchain
+<span class="k">$</span> pokerchaind start
+<span class="c">…</span>
+<span class="ok">INF</span> committed state <span class="s">height=1350020</span>
+<span class="ok">INF</span> indexed block <span class="s">events=hand_completed</span>
+<span class="ok">INF</span> indexed block <span class="s">events=hand_completed</span></pre>
+    </div>
+  </div>
+</section>
 
-        <section class="block" id="protocol">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">The protocol</span>
-                    <h2>Poker as a <em>protocol.</em></h2>
-                    <p>
-                        Block52 is not a poker site with a blockchain bolted on. It is an application-specific chain built on the Cosmos SDK
-                        and written in Go, with a validator model drawn from THORChain: independent operators bond stake to run the network,
-                        and the same validators sign every USDC withdrawal back to Ethereum. The poker engine runs inside every validator as a
-                        deterministic state machine. A product of <a href="https://ninehighstudios.com">Nine High Studios</a>.
-                    </p>
-                </div>
+<section class="close">
+  <div class="wrap">
+    <div class="chiprow big" aria-hidden="true"><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F472B6"/><stop offset="1" stop-color="#C026D3"/></linearGradient><linearGradient id="sc1" x1="0" x2="1"><stop offset="0" stop-color="#7A1677"/><stop offset=".45" stop-color="#C026D3"/><stop offset=".55" stop-color="#C026D3"/><stop offset="1" stop-color="#7A1677"/></linearGradient><linearGradient id="hc1" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mc1" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gc1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gc1)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sc1)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fc1)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fc1)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mc1)"/><circle r="56" fill="url(#hc1)"/></g></svg><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="sc2" x1="0" x2="1"><stop offset="0" stop-color="#3F1D8C"/><stop offset=".45" stop-color="#7C3AED"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#3F1D8C"/></linearGradient><linearGradient id="hc2" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mc2" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gc2"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gc2)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sc2)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fc2)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fc2)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mc2)"/><circle r="56" fill="url(#hc2)"/></g></svg><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient><linearGradient id="sc3" x1="0" x2="1"><stop offset="0" stop-color="#1E3F8F"/><stop offset=".45" stop-color="#3B82F6"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#1E3F8F"/></linearGradient><linearGradient id="hc3" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mc3" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gc3"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gc3)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sc3)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fc3)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fc3)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mc3)"/><circle r="56" fill="url(#hc3)"/></g></svg><svg class="chipsvg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DD0F8"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient><linearGradient id="sc4" x1="0" x2="1"><stop offset="0" stop-color="#0B5577"/><stop offset=".45" stop-color="#0EA5E9"/><stop offset=".55" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0B5577"/></linearGradient><linearGradient id="hc4" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mc4" maskContentUnits="userSpaceOnUse"><image href="/b52-mark.svg" x="-26" y="-22" width="52" height="44" style="filter:brightness(0) invert(1)"/></mask><radialGradient id="gc4"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="65" rx="57.1" ry="22.0" fill="url(#gc4)"/><path d="M4,42 L4,55 A56,31.36 0 0 0 116,55 L116,42 A56,31.36 0 0 1 4,42 Z" fill="url(#sc4)"/><polygon points="113.26,51.69 112.38,53.08 112.38,66.08 113.26,64.69" fill="#fff" fill-opacity="1"/><polygon points="112.38,53.08 111.04,54.91 111.04,67.91 112.38,66.08" fill="#fff" fill-opacity="0.6"/><polygon points="111.04,54.91 109.90,56.24 109.90,69.24 111.04,67.91" fill="#fff" fill-opacity="1"/><polygon points="85.42,69.94 83.04,70.58 83.04,83.58 85.42,82.94" fill="#fff" fill-opacity="1"/><polygon points="83.04,70.58 79.79,71.34 79.79,84.34 83.04,83.58" fill="#fff" fill-opacity="0.6"/><polygon points="79.79,71.34 77.30,71.83 77.30,84.83 79.79,84.34" fill="#fff" fill-opacity="1"/><polygon points="42.70,71.83 40.21,71.34 40.21,84.34 42.70,84.83" fill="#fff" fill-opacity="1"/><polygon points="40.21,71.34 36.96,70.58 36.96,83.58 40.21,84.34" fill="#fff" fill-opacity="0.6"/><polygon points="36.96,70.58 34.58,69.94 34.58,82.94 36.96,83.58" fill="#fff" fill-opacity="1"/><polygon points="10.10,56.24 8.96,54.91 8.96,67.91 10.10,69.24" fill="#fff" fill-opacity="1"/><polygon points="8.96,54.91 7.62,53.08 7.62,66.08 8.96,67.91" fill="#fff" fill-opacity="0.6"/><polygon points="7.62,53.08 6.74,51.69 6.74,64.69 7.62,66.08" fill="#fff" fill-opacity="1"/><g transform="translate(60 42) scale(1 0.56)"><circle r="56" fill="url(#fc4)"/><polygon points="53.26,17.30 52.38,19.79 41.16,15.55 41.85,13.60" fill="#fff" fill-opacity="1"/><polygon points="52.38,19.79 51.04,23.04 40.10,18.11 41.16,15.55" fill="#fff" fill-opacity="0.6"/><polygon points="51.04,23.04 49.90,25.42 39.20,19.98 40.10,18.11" fill="#fff" fill-opacity="1"/><polygon points="25.42,49.90 23.04,51.04 18.11,40.10 19.98,39.20" fill="#fff" fill-opacity="1"/><polygon points="23.04,51.04 19.79,52.38 15.55,41.16 18.11,40.10" fill="#fff" fill-opacity="0.6"/><polygon points="19.79,52.38 17.30,53.26 13.60,41.85 15.55,41.16" fill="#fff" fill-opacity="1"/><polygon points="-17.30,53.26 -19.79,52.38 -15.55,41.16 -13.60,41.85" fill="#fff" fill-opacity="1"/><polygon points="-19.79,52.38 -23.04,51.04 -18.11,40.10 -15.55,41.16" fill="#fff" fill-opacity="0.6"/><polygon points="-23.04,51.04 -25.42,49.90 -19.98,39.20 -18.11,40.10" fill="#fff" fill-opacity="1"/><polygon points="-49.90,25.42 -51.04,23.04 -40.10,18.11 -39.20,19.98" fill="#fff" fill-opacity="1"/><polygon points="-51.04,23.04 -52.38,19.79 -41.16,15.55 -40.10,18.11" fill="#fff" fill-opacity="0.6"/><polygon points="-52.38,19.79 -53.26,17.30 -41.85,13.60 -41.16,15.55" fill="#fff" fill-opacity="1"/><polygon points="-53.26,-17.30 -52.38,-19.79 -41.16,-15.55 -41.85,-13.60" fill="#fff" fill-opacity="1"/><polygon points="-52.38,-19.79 -51.04,-23.04 -40.10,-18.11 -41.16,-15.55" fill="#fff" fill-opacity="0.6"/><polygon points="-51.04,-23.04 -49.90,-25.42 -39.20,-19.98 -40.10,-18.11" fill="#fff" fill-opacity="1"/><polygon points="-25.42,-49.90 -23.04,-51.04 -18.11,-40.10 -19.98,-39.20" fill="#fff" fill-opacity="1"/><polygon points="-23.04,-51.04 -19.79,-52.38 -15.55,-41.16 -18.11,-40.10" fill="#fff" fill-opacity="0.6"/><polygon points="-19.79,-52.38 -17.30,-53.26 -13.60,-41.85 -15.55,-41.16" fill="#fff" fill-opacity="1"/><polygon points="17.30,-53.26 19.79,-52.38 15.55,-41.16 13.60,-41.85" fill="#fff" fill-opacity="1"/><polygon points="19.79,-52.38 23.04,-51.04 18.11,-40.10 15.55,-41.16" fill="#fff" fill-opacity="0.6"/><polygon points="23.04,-51.04 25.42,-49.90 19.98,-39.20 18.11,-40.10" fill="#fff" fill-opacity="1"/><polygon points="49.90,-25.42 51.04,-23.04 40.10,-18.11 39.20,-19.98" fill="#fff" fill-opacity="1"/><polygon points="51.04,-23.04 52.38,-19.79 41.16,-15.55 40.10,-18.11" fill="#fff" fill-opacity="0.6"/><polygon points="52.38,-19.79 53.26,-17.30 41.85,-13.60 41.16,-15.55" fill="#fff" fill-opacity="1"/><circle r="55" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle r="38" fill="url(#fc4)" stroke="rgba(255,255,255,.9)" stroke-width="2.2"/><circle r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="-26" y="-22" width="52" height="44" fill="#fff" mask="url(#mc4)"/><circle r="56" fill="url(#hc4)"/></g></svg></div>
+    <h2>Designed by players. <span class="gt">Settled in code.</span></h2>
+    <a class="btn g xl" href="https://app.block52.xyz">Take your seat <span class="ar">→</span></a>
+  </div>
+</section>
+</main>
 
-                <div class="protocol">
-                    <dl class="spec">
-                        <dt>consensus</dt>
-                        <dd><b>CometBFT v0.38</b>: Byzantine fault-tolerant, instant finality. A hand is final the block it lands in.</dd>
-                        <dt>framework</dt>
-                        <dd><b>Cosmos SDK v0.53</b> with a custom <code>x/poker</code> module for tables, actions, payouts and the bridge.</dd>
-                        <dt>language</dt>
-                        <dd><b>Go 1.25</b>, chain and engine alike. One language from the felt to the state root.</dd>
-                        <dt>engine</dt>
-                        <dd><b>Embedded in-process</b>, pinned by Go module version. Every validator executes every action and must reach the same bytes.</dd>
-                        <dt>validators</dt>
-                        <dd><b>Bonded, independent operators</b>. Consensus-breaking releases ship through a coordinated halt so every node switches on the same block.</dd>
-                        <dt>settlement</dt>
-                        <dd><b>USDC</b>, bridged from Ethereum mainnet. Withdrawals are validator-signed and redeemed on Ethereum.</dd>
-                        <dt>clock</dt>
-                        <dd><b>Block time, never wall time</b>. Timeouts are a permissionless action, and the chain sweeps stalled turns itself in <code>EndBlock</code>.</dd>
-                    </dl>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about"><img class="logo" src="/logo-wordmark.png" alt="block52" width="122" height="26"><span>Cards on the table. Nothing up our sleeve. The blockchain built for card games.</span></div>
+      <div><h4>Play</h4><ul><li><a href="https://app.block52.xyz">Lobby</a></li><li><a href="https://app.block52.xyz/hands">My hands</a></li><li><a href="https://app.block52.xyz/players">Players</a></li></ul></div>
+      <div><h4>Circles</h4><ul><li><a href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a></li><li><a href="#circles">Alliances</a></li><li><a href="https://ninehighstudios.com">Custom builds</a></li></ul></div>
+      <div><h4>Proof</h4><ul><li><a href="/protocol.html#cards">Fairness</a></li><li><a href="https://app.block52.xyz/explorer">Explorer</a></li><li><a href="/protocol.html">Protocol</a></li><li><a href="https://app.block52.xyz/tech-notes">Release notes</a></li></ul></div>
+      <div><h4>Network</h4><ul><li><a href="https://app.block52.xyz/nodes">Run a node</a></li><li><a href="https://app.block52.xyz/nodes">Become a validator</a></li><li><a href="https://github.com/block52">GitHub</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Block52</span><a href="https://x.com/block52xyz">X</a><a href="https://github.com/block52">GitHub</a></div>
+  </div>
+</footer>
 
-                    <div class="code-stack">
-                        <figure class="code-file">
-                            <figcaption>pokerchain/go.mod</figcaption>
-                            <pre class="terminal"><span class="k">module</span> github.com/block52/pokerchain
-
-<span class="k">go</span> 1.25.0
-
-<span class="k">require</span> (
-    github.com/cometbft/cometbft <span class="s">v0.38.21</span>
-    github.com/cosmos/cosmos-sdk <span class="s">v0.53.6</span>
-    <span class="c">// the poker engine is part of consensus:</span>
-    <span class="c">// every validator runs this exact version</span>
-    github.com/block52/poker-vm/pvm/go/engine <span class="s">v1.0.34</span>
-)</pre>
-                        </figure>
-                        <figure class="code-file">
-                            <figcaption>poker-scene-dsl · rules as readable tests</figcaption>
-                            <pre class="terminal">sc.<span class="k">Act</span>(
-    <span class="s">"SB posts small blind"</span>,
-    <span class="s">"BB posts big blind"</span>,
-    <span class="s">"deal"</span>,
-    <span class="s">"BTN raises to 3bb"</span>,
-    <span class="s">"SB folds"</span>,
-    <span class="s">"BB calls"</span>,
-)
-sc.<span class="k">AssertPot</span>(<span class="s">"650"</span>)
-sc.<span class="k">Rejects</span>(<span class="s">"BB checks"</span>)      <span class="c">// not BB's turn</span>
-sc.<span class="k">AssertLegal</span>(<span class="s">"BB"</span>, <span class="s">"check"</span>, <span class="s">"bet"</span>)</pre>
-                        </figure>
-                        <figure class="code-file">
-                            <figcaption>query any table, from any node</figcaption>
-                            <pre class="terminal"><span class="dim">$</span> curl -s $NODE/block52/pokerchain/poker/v1/game/0x43a2…2920 \
-    | jq <span class="s">'.game | fromjson | .gameState.results[-1]'</span>
-{ <span class="s">"place"</span>: 1, <span class="s">"playerId"</span>: <span class="s">"b521evpl…"</span>, <span class="s">"payout"</span>: <span class="s">"7200000"</span> }</pre>
-                        </figure>
-                    </div>
-                </div>
-
-                <div class="proofs">
-                    <div class="proof-card">
-                        <div class="num">10,000<small> / 10,000</small></div>
-                        <p>Real hands from the Pluribus dataset replayed through the engine, every finishing stack reproduced to the chip.</p>
-                    </div>
-                    <div class="proof-card">
-                        <div class="num">10.5M<small> calls</small></div>
-                        <p>Engine actions recorded and replayed old-against-new before the latest engine release. <b>0 regressions.</b></p>
-                    </div>
-                    <div class="proof-card">
-                        <div class="num">1<small> clock</small></div>
-                        <p>Block execution reads the block's time, never a validator's own <code>time.Now()</code>. Same input, same block, same bytes on every validator.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="fairness" style="padding-top: 0">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">Hand distribution</span>
-                    <h2>Every card, <em>counted.</em></h2>
-                    <p>
-                        Our <a href="https://github.com/block52/indexer">indexer</a>, a small open-source Go service (MIT), follows the chain
-                        block by block and tallies every card dealt on mainnet. Run it against your own node and you get the same counts. In a
-                        fair deck each of the 52 should turn up about as often as the others, give or take chance. Here are 6,723 of them.
-                    </p>
-                </div>
-                <div class="dist">
-<svg class="dist-chart" viewBox="0 0 1040 300" role="img" aria-labelledby="dist-title dist-desc">
-<title id="dist-title">Card distribution on Block52 mainnet</title>
-<desc id="dist-desc">How often each of the 52 cards has been dealt across 6,723 cards. Every card falls between 101 and 160 appearances around an expected 129.3.</desc>
-<line class="grid" x1="36" x2="1032" y1="260.0" y2="260.0"/><text class="axis" x="30" y="264.0" text-anchor="end">0</text>
-<line class="grid" x1="36" x2="1032" y1="204.9" y2="204.9"/><text class="axis" x="30" y="208.9" text-anchor="end">40</text>
-<line class="grid" x1="36" x2="1032" y1="149.8" y2="149.8"/><text class="axis" x="30" y="153.8" text-anchor="end">80</text>
-<line class="grid" x1="36" x2="1032" y1="94.7" y2="94.7"/><text class="axis" x="30" y="98.7" text-anchor="end">120</text>
-<line class="grid" x1="36" x2="1032" y1="39.6" y2="39.6"/><text class="axis" x="30" y="43.6" text-anchor="end">160</text>
-<rect class="bar" x="39.4" y="89.2" width="12.3" height="170.8" rx="1.5"><title>2♠: 124</title></rect>
-<rect class="bar red" x="58.6" y="80.9" width="12.3" height="179.1" rx="1.5"><title>2♥: 130</title></rect>
-<rect class="bar red" x="77.8" y="91.9" width="12.3" height="168.1" rx="1.5"><title>2♦: 122</title></rect>
-<rect class="bar" x="96.9" y="68.5" width="12.3" height="191.5" rx="1.5"><title>2♣: 139</title></rect>
-<rect class="bar" x="116.1" y="65.7" width="12.3" height="194.3" rx="1.5"><title>3♠: 141</title></rect>
-<rect class="bar red" x="135.2" y="97.4" width="12.3" height="162.6" rx="1.5"><title>3♥: 118</title></rect>
-<rect class="bar red" x="154.4" y="79.5" width="12.3" height="180.5" rx="1.5"><title>3♦: 131</title></rect>
-<rect class="bar" x="173.5" y="75.4" width="12.3" height="184.6" rx="1.5"><title>3♣: 134</title></rect>
-<rect class="bar" x="192.7" y="68.5" width="12.3" height="191.5" rx="1.5"><title>4♠: 139</title></rect>
-<rect class="bar red" x="211.8" y="87.8" width="12.3" height="172.2" rx="1.5"><title>4♥: 125</title></rect>
-<rect class="bar red" x="231.0" y="83.6" width="12.3" height="176.4" rx="1.5"><title>4♦: 128</title></rect>
-<rect class="bar" x="250.1" y="79.5" width="12.3" height="180.5" rx="1.5"><title>4♣: 131</title></rect>
-<rect class="bar" x="269.3" y="116.7" width="12.3" height="143.3" rx="1.5"><title>5♠: 104</title></rect>
-<rect class="bar red" x="288.4" y="93.3" width="12.3" height="166.7" rx="1.5"><title>5♥: 121</title></rect>
-<rect class="bar red" x="307.6" y="54.7" width="12.3" height="205.3" rx="1.5"><title>5♦: 149</title></rect>
-<rect class="bar" x="326.8" y="75.4" width="12.3" height="184.6" rx="1.5"><title>5♣: 134</title></rect>
-<rect class="bar" x="345.9" y="90.5" width="12.3" height="169.5" rx="1.5"><title>6♠: 123</title></rect>
-<rect class="bar red" x="365.1" y="63.0" width="12.3" height="197.0" rx="1.5"><title>6♥: 143</title></rect>
-<rect class="bar red" x="384.2" y="86.4" width="12.3" height="173.6" rx="1.5"><title>6♦: 126</title></rect>
-<rect class="bar" x="403.4" y="91.9" width="12.3" height="168.1" rx="1.5"><title>6♣: 122</title></rect>
-<rect class="bar" x="422.5" y="109.8" width="12.3" height="150.2" rx="1.5"><title>7♠: 109</title></rect>
-<rect class="bar red" x="441.7" y="76.8" width="12.3" height="183.2" rx="1.5"><title>7♥: 133</title></rect>
-<rect class="bar red" x="460.8" y="102.9" width="12.3" height="157.1" rx="1.5"><title>7♦: 114</title></rect>
-<rect class="bar" x="480.0" y="78.1" width="12.3" height="181.9" rx="1.5"><title>7♣: 132</title></rect>
-<rect class="bar" x="499.1" y="96.0" width="12.3" height="164.0" rx="1.5"><title>8♠: 119</title></rect>
-<rect class="bar red" x="518.3" y="85.0" width="12.3" height="175.0" rx="1.5"><title>8♥: 127</title></rect>
-<rect class="bar red" x="537.4" y="63.0" width="12.3" height="197.0" rx="1.5"><title>8♦: 143</title></rect>
-<rect class="bar" x="556.6" y="56.1" width="12.3" height="203.9" rx="1.5"><title>8♣: 148</title></rect>
-<rect class="bar" x="575.8" y="83.6" width="12.3" height="176.4" rx="1.5"><title>9♠: 128</title></rect>
-<rect class="bar red" x="594.9" y="58.8" width="12.3" height="201.2" rx="1.5"><title>9♥: 146</title></rect>
-<rect class="bar red" x="614.1" y="71.2" width="12.3" height="188.8" rx="1.5"><title>9♦: 137</title></rect>
-<rect class="bar" x="633.2" y="82.3" width="12.3" height="177.7" rx="1.5"><title>9♣: 129</title></rect>
-<rect class="bar" x="652.4" y="74.0" width="12.3" height="186.0" rx="1.5"><title>10♠: 135</title></rect>
-<rect class="bar red" x="671.5" y="39.6" width="12.3" height="220.4" rx="1.5"><title>10♥: 160</title></rect>
-<rect class="bar red" x="690.7" y="68.5" width="12.3" height="191.5" rx="1.5"><title>10♦: 139</title></rect>
-<rect class="bar" x="709.8" y="94.7" width="12.3" height="165.3" rx="1.5"><title>10♣: 120</title></rect>
-<rect class="bar" x="729.0" y="80.9" width="12.3" height="179.1" rx="1.5"><title>J♠: 130</title></rect>
-<rect class="bar red" x="748.1" y="105.7" width="12.3" height="154.3" rx="1.5"><title>J♥: 112</title></rect>
-<rect class="bar red" x="767.3" y="75.4" width="12.3" height="184.6" rx="1.5"><title>J♦: 134</title></rect>
-<rect class="bar" x="786.4" y="94.7" width="12.3" height="165.3" rx="1.5"><title>J♣: 120</title></rect>
-<rect class="bar" x="805.6" y="104.3" width="12.3" height="155.7" rx="1.5"><title>Q♠: 113</title></rect>
-<rect class="bar red" x="824.8" y="63.0" width="12.3" height="197.0" rx="1.5"><title>Q♥: 143</title></rect>
-<rect class="bar red" x="843.9" y="97.4" width="12.3" height="162.6" rx="1.5"><title>Q♦: 118</title></rect>
-<rect class="bar" x="863.1" y="67.1" width="12.3" height="192.9" rx="1.5"><title>Q♣: 140</title></rect>
-<rect class="bar" x="882.2" y="83.6" width="12.3" height="176.4" rx="1.5"><title>K♠: 128</title></rect>
-<rect class="bar red" x="901.4" y="42.3" width="12.3" height="217.7" rx="1.5"><title>K♥: 158</title></rect>
-<rect class="bar red" x="920.5" y="78.1" width="12.3" height="181.9" rx="1.5"><title>K♦: 132</title></rect>
-<rect class="bar" x="939.7" y="85.0" width="12.3" height="175.0" rx="1.5"><title>K♣: 127</title></rect>
-<rect class="bar" x="958.8" y="120.8" width="12.3" height="139.2" rx="1.5"><title>A♠: 101</title></rect>
-<rect class="bar red" x="978.0" y="86.4" width="12.3" height="173.6" rx="1.5"><title>A♥: 126</title></rect>
-<rect class="bar red" x="997.1" y="89.2" width="12.3" height="170.8" rx="1.5"><title>A♦: 124</title></rect>
-<rect class="bar" x="1016.3" y="102.9" width="12.3" height="157.1" rx="1.5"><title>A♣: 114</title></rect>
-<text class="axis rank" x="74.3" y="278" text-anchor="middle">2</text>
-<text class="axis rank" x="150.9" y="278" text-anchor="middle">3</text>
-<text class="axis rank" x="227.5" y="278" text-anchor="middle">4</text>
-<text class="axis rank" x="304.2" y="278" text-anchor="middle">5</text>
-<text class="axis rank" x="380.8" y="278" text-anchor="middle">6</text>
-<text class="axis rank" x="457.4" y="278" text-anchor="middle">7</text>
-<text class="axis rank" x="534.0" y="278" text-anchor="middle">8</text>
-<text class="axis rank" x="610.6" y="278" text-anchor="middle">9</text>
-<text class="axis rank" x="687.2" y="278" text-anchor="middle">10</text>
-<text class="axis rank" x="763.8" y="278" text-anchor="middle">J</text>
-<text class="axis rank" x="840.5" y="278" text-anchor="middle">Q</text>
-<text class="axis rank" x="917.1" y="278" text-anchor="middle">K</text>
-<text class="axis rank" x="993.7" y="278" text-anchor="middle">A</text>
-<line class="expected" x1="36" x2="1032" y1="81.9" y2="81.9"/>
-<text class="axis exp-label" x="1032" y="75.9" text-anchor="end">expected 129.3</text>
-</svg>
-                    <div class="dist-legend">
-                        <span><i style="background: #a5b4fc"></i>♠ ♣</span>
-                        <span><i style="background: var(--red)"></i>♥ ♦</span>
-                        <span>Bars grouped by rank, ♠ ♥ ♦ ♣ within each. Dashed line: expected count, 6,723 ÷ 52.</span>
-                    </div>
-                </div>
-                <div class="chi">
-                    <div><span class="pass">PASS</span><b>Cards</b><span>χ² = 60.5 · df 51 · p = 0.17</span></div>
-                    <div><span class="pass">PASS</span><b>Suits</b><span>χ² = 6.9 · df 3 · p = 0.08</span></div>
-                    <div><span class="pass">PASS</span><b>Ranks</b><span>χ² = 14.0 · df 12 · p = 0.30</span></div>
-                </div>
-                <p class="dist-note">
-                    Snapshot of 31 Oct 2026: 1,910 completed hands across 53 tables. Chi-squared goodness-of-fit against a uniform deck;
-                    p &gt; 0.05 means no evidence of bias. Live numbers on the <a href="https://app.block52.xyz/explorer/distribution">explorer</a>.
-                </p>
-            </div>
-        </section>
-
-        <section class="block" id="how">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">How it works</span>
-                    <h2>From deposit to river, <em>nothing off the books.</em></h2>
-                    <p>The game engine runs inside the chain itself. Validators agree on every action the same way a blockchain agrees on a payment.</p>
-                </div>
-                <div class="steps">
-                    <div class="step">
-                        <h3>Deposit</h3>
-                        <p>Send USDC to the bridge. The same amount is credited to your Block52 address on chain.</p>
-                    </div>
-                    <div class="step">
-                        <h3>Sit down</h3>
-                        <p>Pick a cash table or a Sit &amp; Go. Your buy-in moves from your balance to the table, on chain.</p>
-                    </div>
-                    <div class="step">
-                        <h3>Play</h3>
-                        <p>Each bet, call, check and fold is a signed transaction. The engine on every validator applies it and agrees on the result.</p>
-                    </div>
-                    <div class="step">
-                        <h3>Cash out</h3>
-                        <p>Leave the table and withdraw. A validator signs your withdrawal and the bridge pays out USDC on Ethereum.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="features" style="padding-top: 0">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">Why on chain</span>
-                    <h2>Trust the record, <em>not the room.</em></h2>
-                    <p>Online poker usually asks you to take the operator's word for it. On Block52 the record is public and anyone can check it.</p>
-                </div>
-                <div class="features">
-                    <div class="feature">
-                        <div class="icon">🃏</div>
-                        <h3>Shuffles from the chain</h3>
-                        <p>Each deck is seeded from on-chain randomness the validators agree on, not from a server you can't see.</p>
-                    </div>
-                    <div class="feature">
-                        <div class="icon">🔁</div>
-                        <h3>Replay any hand</h3>
-                        <p>Every finished hand opens read-only at its showdown. Share it with one link: <code>?hand=N</code></p>
-                    </div>
-                    <div class="feature">
-                        <div class="icon">🔎</div>
-                        <h3>Open explorer</h3>
-                        <p>Blocks, transactions, accounts and hand history are public. Look up any player or table.</p>
-                    </div>
-                    <div class="feature">
-                        <div class="icon">💵</div>
-                        <h3>Your balance, on chain</h3>
-                        <p>Chips are USDC held at your own address. Your balance is chain state, readable by anyone.</p>
-                    </div>
-                    <div class="feature">
-                        <div class="icon">🏆</div>
-                        <h3>Automatic payouts</h3>
-                        <p>Sit &amp; Go places and prizes are worked out by the engine and recorded on chain. Finishers claim their prize in one click.</p>
-                    </div>
-                    <div class="feature">
-                        <div class="icon">🖼️</div>
-                        <h3>Bring your NFT</h3>
-                        <p>Link an NFT you own and it shows as your avatar at the table.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="formats" style="padding-top: 0">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">Games</span>
-                    <h2>Pick your <em>table.</em></h2>
-                </div>
-                <div class="formats">
-                    <div class="format">
-                        <span class="big-suit" aria-hidden="true">♠</span>
-                        <span class="tag">Live</span>
-                        <h3>Cash games</h3>
-                        <p>No-limit Texas Hold'em. Buy in, top up, and leave whenever you like.</p>
-                    </div>
-                    <div class="format">
-                        <span class="big-suit" aria-hidden="true" style="color: var(--red)">♥</span>
-                        <span class="tag">Live</span>
-                        <h3>Sit &amp; Go</h3>
-                        <p>Fixed buy-in, starts when the table fills, blinds rise on a clock. The top finishers are paid automatically.</p>
-                    </div>
-                    <div class="format">
-                        <span class="big-suit" aria-hidden="true" style="color: var(--red)">♦</span>
-                        <span class="tag">Live</span>
-                        <h3>Tournaments</h3>
-                        <p>
-                            Scheduled tournaments with a set start time, late registration and blinds on a clock. Places are paid automatically.
-                            Next: multi-table tournaments with table balancing, run by the chain to the final table.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="nodes" style="padding-top: 0">
-            <div class="wrap">
-                <div class="node">
-                    <div>
-                        <span class="eyebrow">Run a node</span>
-                        <h2>Don't trust us. <span class="grad-text">Run the chain.</span></h2>
-                        <p>Anyone can run a Block52 node, follow every hand as it's played, and apply to become a validator. The node portal has the genesis, peers and step-by-step setup.</p>
-                        <div class="hero-ctas">
-                            <a class="btn btn-primary" href="https://app.block52.xyz/nodes">Node portal</a>
-                            <a class="btn btn-ghost" href="https://github.com/block52/pokerchain">pokerchain on GitHub</a>
-                        </div>
-                    </div>
-                    <pre class="terminal" aria-label="Example node setup"><span class="dim">$</span> pokerchaind init my-node --chain-id pokerchain
-<span class="dim">$</span> pokerchaind start
-<span class="dim">…</span>
-<span class="g">INF</span> committed state height=471167
-<span class="g">INF</span> indexed block events=hand_completed</pre>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" style="padding-top: 0">
-            <div class="wrap studio">
-                <div class="suits-row" aria-hidden="true">♠<span class="r">♥</span><span class="r">♦</span>♣</div>
-                <blockquote>"We're not developers who read about poker. We're players who learned to code."</blockquote>
-                <p>
-                    Block52 is built by <a href="https://ninehighstudios.com">Nine High Studios</a>, who also build white-label poker
-                    platforms for operators and clubs.
-                </p>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <div class="brand">
-                <img src="/logo-wordmark.png" alt="Block52" width="131" height="28" />
-                <p>Poker on its own blockchain.</p>
-                <p><a href="https://x.com/block52xyz" rel="me">Follow @block52xyz on X →</a></p>
-            </div>
-            <div>
-                <h4>Play</h4>
-                <ul>
-                    <li><a href="https://play.texashodl.net">Tables</a></li>
-                    <li><a href="https://app.block52.xyz/hands">My hands</a></li>
-                    <li><a href="https://app.block52.xyz/players">Players</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Chain</h4>
-                <ul>
-                    <li><a href="https://app.block52.xyz/explorer">Explorer</a></li>
-                    <li><a href="https://app.block52.xyz/nodes">Run a node</a></li>
-                    <li><a href="https://app.block52.xyz/tech-notes">Tech notes</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Build</h4>
-                <ul>
-                    <li><a href="https://github.com/block52">GitHub</a></li>
-                    <li><a href="https://x.com/block52xyz" rel="me">X / Twitter</a></li>
-                    <li><a href="https://ninehighstudios.com">Nine High Studios</a></li>
-                </ul>
-            </div>
-            <div class="legal">
-                <span>© <span id="y">2026</span> Block52 · Made by <a href="https://ninehighstudios.com">Nine High Studios</a></span>
-                <span>Play responsibly. Online poker may be restricted where you live.</span>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById("y").textContent = new Date().getFullYear();
-    </script>
+<script>
+(function(){
+  var mb=document.getElementById('menu-b'),sh=document.getElementById('sheet');
+  mb.addEventListener('click',function(){var o=sh.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  sh.addEventListener('click',function(e){if(e.target.tagName==='A'){sh.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'});
+    setTimeout(function(){b.textContent='Copy'},1800);
+  })});
+  // Live numbers from the public indexer. The numbers in the page are a snapshot (2 Dec 2026) and stay if this fails.
+  var f=function(n){return Number(n).toLocaleString('en-US')},set=function(k,v){document.querySelectorAll('[data-live="'+k+'"]').forEach(function(e){e.textContent=v})};
+  fetch('https://indexer.block52.xyz/api/v1/stats/summary').then(function(r){return r.json()}).then(function(s){
+    set('hands',f(s.total_completed_hands));set('tables',f(s.unique_games));
+    var top=String(s.block_height_range||'').split('-')[1];if(top)set('block',f(top));
+    set('lasthand',f(s.total_completed_hands));
+  }).catch(function(){});
+  fetch('https://indexer.block52.xyz/api/v1/stats/cards').then(function(r){return r.json()}).then(function(c){
+    set('cards',f(c.reduce(function(a,x){return a+x.total_appearances},0)));
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

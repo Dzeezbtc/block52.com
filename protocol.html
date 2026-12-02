@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Block52 · How the deal gets done</title>
+<meta name="description" content="How Block52 works: its own Cosmos SDK chain, a poker engine every validator runs, USDC settlement and an open card count.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://block52.xyz/protocol.html">
+<meta name="theme-color" content="#07060D">
+<meta property="og:title" content="Block52 · How the deal gets done">
+<meta property="og:description" content="The chain, the code and the numbers behind every hand.">
+<meta property="og:image" content="https://block52.xyz/og-image.png">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.phead{padding-block:clamp(56px,8vw,104px) clamp(32px,4vw,56px)}
+.phead .wrap{display:grid;gap:22px}
+.phead .lede{max-width:62ch}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.toc a{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:14px;color:var(--muted)}
+.toc a:hover{color:#fff;background:var(--panel2)}
+.part{padding-block:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.part .sec-head{margin-bottom:32px}
+.plain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plain .panel{padding:24px;display:grid;gap:10px;align-content:start}
+.plain p{color:var(--muted);font-size:15px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.spec dl{margin:0;display:grid}
+.spec dl>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.spec dt{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--vi2);padding-top:2px}
+.spec dd{margin:0;color:var(--muted);font-size:15px}
+.spec dd b{color:var(--fg);font-weight:600}
+.codes{display:grid;gap:16px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.stat{padding:24px;display:grid;gap:8px}
+.stat .big{font-family:var(--disp);white-space:nowrap;font-size:clamp(26px,2.7vw,38px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat p{color:var(--muted);font-size:14.5px}
+.dsl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+/* card chart */
+.chart{padding:clamp(18px,2.4vw,28px);display:grid;gap:18px}
+.chart-wrap{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:640px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.test{padding:20px 22px;display:grid;gap:8px}
+.test .top2{display:flex;justify-content:space-between;align-items:center}
+.test .res{font-family:var(--mono);font-size:12px;letter-spacing:.1em;padding:4px 10px;border-radius:99px}
+.res.pass{color:var(--good);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3)}
+.res.watch{color:var(--gold);background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.35)}
+.test .mono{font-size:13px;color:var(--muted)}
+.note{margin-top:16px;color:var(--muted);font-size:14.5px;max-width:80ch}
+@media (max-width:900px){
+  .plain,.stats,.tests{grid-template-columns:1fr}
+  .spec,.dsl{grid-template-columns:1fr}
+}
+@media (max-width:520px){.spec dl>div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" aria-label="Block52 home"><img class="logo" src="/logo-wordmark.png" alt="block52" width="122" height="26"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#fair">Fairness</a>
+      <a href="/#circles">Circles</a>
+      <a href="/#node">Validators</a>
+      <a href="/protocol.html" aria-current="page">Protocol</a>
+    </nav>
+    <div class="acts">
+      <a class="btn o" href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a>
+      <a class="btn g" href="https://app.block52.xyz">Play now</a>
+      <button class="menu-b" id="menu-b" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="/#fair">Fairness</a><a href="/#circles">Circles</a><a href="/#node">Validators</a><a href="/protocol.html">Protocol</a><a href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a>
+</nav>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">Protocol</span>
+    <h1 style="font-size:clamp(36px,5.2vw,64px)">How the deal <span class="gt">gets done.</span></h1>
+    <p class="lede">The chain, the code and the numbers behind every hand.</p>
+    <div class="toc"><a href="#what">What, why, how</a><a href="#stack">One chain, one job</a><a href="#tested">Tested against the real thing</a><a href="#cards">52 cards, dealt evenly</a><a href="#run">Be the network</a></div>
+  </div>
+</section>
+
+<section class="part" id="what">
+  <div class="wrap">
+    <div class="plain">
+      <div class="panel"><span class="eyebrow">What it does</span><h3>A blockchain that runs card games.</h3><p>Every shuffle, bet and payout happens on the chain itself, not on a company server.</p></div>
+      <div class="panel"><span class="eyebrow">Why it's built this way</span><h3>The site comes out of the middle.</h3><p>Online poker asks you to trust the site. On Block52 the rules live in public code, and independent validators enforce them.</p></div>
+      <div class="panel"><span class="eyebrow">How it works</span><h3>Dealt, signed, paid by the chain.</h3><p>Validators make each deck's randomness together. Every action is a signed transaction. Every pot is paid out by the chain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="stack">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The chain</span><h2>One chain, one job.</h2><p class="lede">Block52 is a Cosmos SDK chain written in Go, built only to run card games. Its poker engine runs inside every validator.</p></div>
+    <div class="spec">
+      <dl>
+        <div><dt>Consensus</dt><dd><b>CometBFT v0.38.</b> Byzantine fault tolerant with instant finality: a hand is final in the block it lands in.</dd></div>
+        <div><dt>Framework</dt><dd><b>Cosmos SDK v0.53</b> with a custom x/poker module for tables, actions, payouts and the bridge.</dd></div>
+        <div><dt>Engine</dt><dd><b>Embedded in every validator,</b> pinned by Go module version. Every validator runs every action and must reach the same bytes.</dd></div>
+        <div><dt>Validators</dt><dd><b>Bonded, independent operators.</b> Releases that change consensus ship through a coordinated halt, so every node switches on the same block.</dd></div>
+        <div><dt>Settlement</dt><dd><b>USDC, bridged from Ethereum mainnet.</b> Withdrawals are signed by validators and redeemed on Ethereum.</dd></div>
+        <div><dt>Clock</dt><dd><b>Block time, never wall time.</b> Timeouts are an action anyone can send, and the chain sweeps stalled turns itself at the end of each block.</dd></div>
+      </dl>
+      <div class="codes">
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>pokerchain/go.mod</span></div><pre><span class="k">module</span> github.com/block52/pokerchain
+
+<span class="k">go</span> 1.25.0
+
+<span class="k">require</span> (
+    github.com/cometbft/cometbft <span class="s">v0.38.21</span>
+    github.com/cosmos/cosmos-sdk <span class="s">v0.53.6</span>
+    <span class="c">// the poker engine is part of consensus:</span>
+    <span class="c">// every validator runs this exact version</span>
+    github.com/block52/poker-vm/pvm/go/engine <span class="s">v1.0.34</span>
+)</pre></div>
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>query any table, from any node</span></div><pre><span class="k">$</span> curl -s $NODE/block52/pokerchain/poker/v1/game/0x43a2…2920 \
+    | jq '.game | fromjson | .gameState.results[-1]'
+{ <span class="s">"place"</span>: 1, <span class="s">"playerId"</span>: "b521evpl…", <span class="s">"payout"</span>: "7200000" }</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="tested">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Testing</span><h2>Tested against the real thing.</h2><p class="lede">Every release is replayed against real hands and against the version before it.</p></div>
+    <div class="stats">
+      <div class="panel stat"><span class="big gt num">10,000 / 10,000</span><p>Real hands from the Pluribus dataset replayed through the engine, every finishing stack reproduced to the chip.</p></div>
+      <div class="panel stat"><span class="big gt num">10.5M</span><p>Engine actions replayed, old version against new. Zero differences.</p></div>
+      <div class="panel stat"><span class="big gt num">1 clock</span><p>Blocks read the block's own time, never a validator's clock. Same input, same block, same bytes on every validator.</p></div>
+    </div>
+    <div class="dsl">
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span>poker-scene-dsl · rules in plain poker language</span></div><pre>sc.Act(
+    <span class="s">"SB posts small blind"</span>,
+    <span class="s">"BB posts big blind"</span>,
+    <span class="s">"deal"</span>,
+    <span class="s">"BTN raises to 3bb"</span>,
+    <span class="s">"SB folds"</span>,
+    <span class="s">"BB calls"</span>,
+)
+sc.AssertPot(<span class="s">"650"</span>)
+sc.Rejects(<span class="s">"BB checks"</span>)      <span class="c">// not BB's turn</span>
+sc.AssertLegal(<span class="s">"BB"</span>, <span class="s">"check"</span>, <span class="s">"bet"</span>)</pre></div>
+      <div class="panel" style="padding:24px;display:grid;gap:12px;align-content:start">
+        <h3>Open source, all of it</h3>
+        <p style="color:var(--muted);font-size:15px">The chain, the engine, the test language and the card counter are public. Read them, run them, or send a fix.</p>
+        <div class="row" style="margin-top:6px">
+          <a class="btn o" href="https://github.com/block52/pokerchain">pokerchain</a>
+          <a class="btn o" href="https://github.com/block52/poker-vm">poker engine</a>
+          <a class="btn o" href="https://github.com/block52/indexer">card counter</a>
+        </div>
+        <a class="tlink" href="https://app.block52.xyz/tech-notes">Weekly release notes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="cards">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Every card</span><h2>52 cards, dealt evenly.</h2><p class="lede">Our open-source counter tallies every card the chain deals. The spread matches a fair deck.</p></div>
+    <div class="panel chart">
+      <div class="legend"><span><i style="background:#7C3AED"></i>♠ Spades</span><span><i style="background:#C026D3"></i>♥ Hearts</span><span><i style="background:#3B82F6"></i>♦ Diamonds</span><span><i style="background:#4DD0F8"></i>♣ Clubs</span><span style="margin-left:auto" class="mono num"><span id="ncards">6,723</span> cards · expected <span id="nexp">129.3</span> each</span></div>
+      <div class="chart-wrap"><svg id="chart" viewBox="0 0 960 300" role="img" aria-label="Bar chart of how often each of the 52 cards has appeared"></svg></div>
+    </div>
+    <div class="tests" id="tests"></div>
+    <p class="note">These are chi-squared tests against a perfectly even deck. A result above 0.05 means no sign of bias. Snapshot of 31 October 2026: 1,910 completed hands across 53 tables.</p>
+  </div>
+</section>
+
+<section class="part" id="run">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
+    <div style="display:grid;gap:18px">
+      <span class="eyebrow">Validators</span>
+      <h2>Be the <span class="gt">network.</span></h2>
+      <p class="lede">Run a validator, secure every hand, and earn as the network grows. The node portal has the genesis file, peers and step-by-step setup.</p>
+      <div class="row"><a class="btn g" href="https://app.block52.xyz/nodes">Node portal</a><a class="btn o" href="https://github.com/block52/pokerchain">pokerchain on GitHub</a></div>
+    </div>
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/pokerchain</span><button type="button" data-copy="pokerchaind init my-node --chain-id pokerchain&#10;pokerchaind start">Copy</button></div><pre><span class="k">$</span> pokerchaind init my-node --chain-id pokerchain
+<span class="k">$</span> pokerchaind start
+<span class="c">…</span>
+<span class="ok">INF</span> committed state <span class="s">height=1350020</span>
+<span class="ok">INF</span> indexed block <span class="s">events=hand_completed</span></pre></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about"><img class="logo" src="/logo-wordmark.png" alt="block52" width="122" height="26"><span>Cards on the table. Nothing up our sleeve. The blockchain built for card games.</span></div>
+      <div><h4>Play</h4><ul><li><a href="https://app.block52.xyz">Lobby</a></li><li><a href="https://app.block52.xyz/hands">My hands</a></li><li><a href="https://app.block52.xyz/players">Players</a></li></ul></div>
+      <div><h4>Circles</h4><ul><li><a href="https://block52-club-xc92p.ondigitalocean.app/login?create=1">Start a Circle</a></li><li><a href="/#circles">Alliances</a></li><li><a href="https://ninehighstudios.com">Custom builds</a></li></ul></div>
+      <div><h4>Proof</h4><ul><li><a href="#cards">Fairness</a></li><li><a href="https://app.block52.xyz/explorer">Explorer</a></li><li><a href="/protocol.html">Protocol</a></li><li><a href="https://app.block52.xyz/tech-notes">Release notes</a></li></ul></div>
+      <div><h4>Network</h4><ul><li><a href="https://app.block52.xyz/nodes">Run a node</a></li><li><a href="https://app.block52.xyz/nodes">Become a validator</a></li><li><a href="https://github.com/block52">GitHub</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Block52</span><a href="https://x.com/block52xyz">X</a><a href="https://github.com/block52">GitHub</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mb=document.getElementById('menu-b'),sh=document.getElementById('sheet');
+  mb.addEventListener('click',function(){var o=sh.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'});
+    setTimeout(function(){b.textContent='Copy'},1800);
+  })});
+
+  // Snapshot of 31 Oct 2026 (1,910 completed hands across 53 tables), from the indexer.
+  var SNAP={"2s":124,"2h":130,"2d":122,"2c":139,"3s":141,"3h":118,"3d":131,"3c":134,"4s":139,"4h":125,"4d":128,"4c":131,"5s":104,"5h":121,"5d":149,"5c":134,"6s":123,"6h":143,"6d":126,"6c":122,"7s":109,"7h":133,"7d":114,"7c":132,"8s":119,"8h":127,"8d":143,"8c":148,"9s":128,"9h":146,"9d":137,"9c":129,"Ts":135,"Th":160,"Td":139,"Tc":120,"Js":130,"Jh":112,"Jd":134,"Jc":120,"Qs":113,"Qh":143,"Qd":118,"Qc":140,"Ks":128,"Kh":158,"Kd":132,"Kc":127,"As":101,"Ah":126,"Ad":124,"Ac":114};
+  var RANKS=['2','3','4','5','6','7','8','9','T','J','Q','K','A'],SUITS=['s','h','d','c'],COL={s:'#7C3AED',h:'#C026D3',d:'#3B82F6',c:'#4DD0F8'};
+
+  // chi-squared upper tail via the regularized incomplete gamma function
+  function lgam(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5],y=x,t=x+5.5;t-=(x+.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)}
+  function gammaQ(a,x){if(x<a+1){var sum=1/a,del=sum,ap=a;for(var n=0;n<200;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-12)break}return 1-sum*Math.exp(-x+a*Math.log(x)-lgam(a))}
+    var b=x+1-a,c=1e300,d=1/b,h=d;for(var i=1;i<200;i++){var an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;var de=d*c;h*=de;if(Math.abs(de-1)<1e-12)break}return Math.exp(-x+a*Math.log(x)-lgam(a))*h}
+  function test(obs){var n=obs.reduce(function(a,b){return a+b},0),e=n/obs.length,x=obs.reduce(function(a,o){return a+(o-e)*(o-e)/e},0),df=obs.length-1;return {x:x,df:df,p:gammaQ(df/2,x/2)}}
+
+  function render(d){
+    var n=0;for(var k in d)n+=d[k];var exp=n/52;
+    document.getElementById('ncards').textContent=n.toLocaleString('en-US');
+    document.getElementById('nexp').textContent=exp.toFixed(1);
+    var W=960,H=300,L=44,R=8,T=12,B=34,max=0;for(var k2 in d)max=Math.max(max,d[k2]);
+    var top=Math.ceil(max*1.08/50)*50,y=function(v){return T+(H-T-B)*(1-v/top)};
+    var gw=(W-L-R)/13,bw=(gw-10)/4,s='';
+    for(var t=0;t<=top;t+=100){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="rgba(255,255,255,.07)"/><text x="'+(L-8)+'" y="'+(y(t)+4)+'" text-anchor="end" font-family="Geist Mono,monospace" font-size="11" fill="#6E6987">'+t+'</text>'}
+    RANKS.forEach(function(r,i){var gx=L+i*gw+5;SUITS.forEach(function(su,j){var v=d[r+su]||0;s+='<rect x="'+(gx+j*bw+1).toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+(H-B-y(v)).toFixed(1)+'" rx="2" fill="'+COL[su]+'"><title>'+r+su+': '+v+'</title></rect>'});
+      s+='<text x="'+(gx+gw/2-5)+'" y="'+(H-12)+'" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="12" fill="#A9A4BF">'+(r==='T'?'10':r)+'</text>'});
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(exp)+'" y2="'+y(exp)+'" stroke="#F4F2FA" stroke-dasharray="5 5" stroke-width="1.2"/><text x="'+(W-R)+'" y="'+(y(exp)-7)+'" text-anchor="end" font-family="Geist Mono,monospace" font-size="11" fill="#F4F2FA">expected '+exp.toFixed(1)+'</text>';
+    document.getElementById('chart').innerHTML=s;
+    var cards=[],suit={s:0,h:0,d:0,c:0},rank={};RANKS.forEach(function(r){rank[r]=0});
+    for(var c in d){cards.push(d[c]);suit[c[1]]+=d[c];rank[c[0]]+=d[c]}
+    var rows=[['Cards',test(cards)],['Suits',test(SUITS.map(function(x){return suit[x]}))],['Ranks',test(RANKS.map(function(x){return rank[x]}))]];
+    document.getElementById('tests').innerHTML=rows.map(function(r){var ok=r[1].p>.05;return '<div class="panel test"><div class="top2"><h3>'+r[0]+'</h3><span class="res '+(ok?'pass':'watch')+'">'+(ok?'PASS':'WATCH')+'</span></div><span class="mono num">χ² = '+r[1].x.toFixed(1)+' · df '+r[1].df+' · p = '+r[1].p.toFixed(2)+'</span></div>'}).join('');
+  }
+  render(SNAP);
+})();
+</script>
+</body>
+</html>
